@@ -1,0 +1,29 @@
+{
+  "seed": 42,
+  "imageHash": "",
+  "imageHashNote": "geometria parametrica (cresta Barça), no hay imagen de origen",
+  "paramsHash": "041ac8a7fb71cd5412b4f8acd3a7e849a4ef5afef1f28259083a68530b32dc6f",
+  "stlSha256": "0da09e0b51af9a02bacbb7091669a9eac06c64abd49b47fd055952c5256d95bc",
+  "softwareVersions": {
+    "python": "3.15.2",
+    "numpy": "2.5.5",
+    "trimesh": "5.2.4",
+    "bambuStudio": "02.09.02"
+  },
+  "validation": {
+    "is_watertight": true,
+    "is_manifold": true,
+    "non_manifold_edges": 0,
+    "component_count": 1,
+    "degenerate_faces": 0,
+    "volume_mm3": 5863.95,
+    "area_mm2": 3234.94,
+    "extents_mm": [
+      39.0,
+      43.234,
+      5.0
+    ],
+    "fits_plate": true,
+    "single_body_no_collision": true
+  }
+}

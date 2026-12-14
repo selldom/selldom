@@ -1,0 +1,98 @@
+{
+  "modelData": {
+    "vertices": 1120,
+    "faces": 2240,
+    "volumeMm3": 5863.95,
+    "surfaceAreaMm2": 3234.94,
+    "boundingBox": {
+      "x": 39.0,
+      "y": 43.234,
+      "z": 5.0
+    },
+    "isWatertight": true,
+    "nonManifoldEdges": 0,
+    "componentCount": 1,
+    "extruderAssignments": [
+      1,
+      2,
+      3
+    ],
+    "extruderColors": [
+      "#A50044",
+      "#FFFFFF",
+      "#004D9C"
+    ],
+    "bandFaceCounts": [
+      840,
+      560,
+      840
+    ]
+  },
+  "conversionParams": {
+    "method": "parametric-crest (watertight ring construction, no boolean)",
+    "heightScale": 1.0,
+    "baseThickness": 3.0,
+    "detailPreservation": 0.9,
+    "smoothingIterations": 0,
+    "seed": 42,
+    "geometry": {
+      "widthMm": 39.0,
+      "heightMm": 44.0,
+      "thicknessMm": 5.0,
+      "holeDiameterMm": 12.0,
+      "holeCenter": {
+        "x": 0.0,
+        "y": 9.0
+      },
+      "crestPolygon": [
+        [
+          19.5,
+          22.0
+        ],
+        [
+          -19.5,
+          22.0
+        ],
+        [
+          -19.5,
+          0.0
+        ],
+        [
+          0.0,
+          -22.0
+        ],
+        [
+          19.5,
+          0.0
+        ]
+      ],
+      "angularSegments": 140,
+      "extruderBands": {
+        "1": "z 0..1.667 garnet #A50044",
+        "2": "z 1.667..3.333 blanco #FFFFFF",
+        "3": "z 3.333..5.0 blau #004D9C"
+      }
+    }
+  },
+  "p2sCompliance": {
+    "minWallThicknessOk": true,
+    "minFeatureSizeOk": true,
+    "overhangsSupported": true,
+    "layerHeightCompatible": true,
+    "lineWidthCompatible": true,
+    "issues": [
+      "loop hole d=12mm (r=6.0mm) fits a standard carabiner",
+      "constant 5mm cross-section: all side walls vertical (90deg), self-supporting, no supports; slab lies flat on the 256x256 build plate",
+      "wall thickness 0.90mm (2 x 0.45mm loops) >= 0.8mm minimum",
+      "crest outline faceted at 140 segments; straight-edge chord deviation < 0.05mm (P2S 0.4mm safe)",
+      "3 z-color bands blaugrana (garnet/blanco/blau); face crest detail not reproduced on a 5mm slab (see follow-up options)"
+    ],
+    "checks": {
+      "wallThicknessMm": 0.9,
+      "minFeatureMm": 5.0,
+      "overhangMaxDeg": 90.0,
+      "layerHeightMm": 0.2,
+      "lineWidthMm": 0.45
+    }
+  }
+}

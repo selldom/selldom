@@ -1,0 +1,21 @@
+{
+  "model": "escudo_barca_keychain",
+  "totalLines": 3181,
+  "printTimeEstimate": 0.9,
+  "filamentUsed": 1.6,
+  "maxZ": 5.0,
+  "toolChanges": 2,
+  "purgeVolumes": [
+    280,
+    280
+  ],
+  "layerCount": 25,
+  "extrudedMM": 4487.3,
+  "purgeWasteMM": 3521.1,
+  "travelMM": 0.0,
+  "perExtruderMM": {
+    "1": 1435.9,
+    "2": 1615.4,
+    "3": 1435.9
+  }
+}
