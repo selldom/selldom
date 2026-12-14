@@ -1,0 +1,98 @@
+{
+  "name": "Escudo_Lucia19_50x64_Q02_Optimized",
+  "description": "Perfil optimizado para calidad sin reducir layer height de 0.2mm - Escudo_Lucia19_50x64_trazos_reforzados",
+  "version": "1.0",
+  "printer": "BambuLab P2S",
+  "nozzleSize": 0.4,
+  "baseConfig": {
+    "layerHeight": 0.2,
+    "lineWidth": 0.45,
+    "firstLayerHeight": 0.2,
+    "firstLayerSpeed": 20,
+    "printSpeed": 100,
+    "outerWallSpeed": 80,
+    "innerWallSpeed": 80,
+    "travelSpeed": 150,
+    "retractionDistance": 5,
+    "retractionSpeed": 45,
+    "nozzleTemp": 217,
+    "bedTemp": 65,
+    "fanSpeed": 100,
+    "enableSupport": false,
+    "supportType": "grid",
+    "supportThreshold": 0.3,
+    "ironing": true,
+    "elephantFootCompensation": 0.2,
+    "perimeterSpeed": 80,
+    "topSolidLayers": 3,
+    "bottomSolidLayers": 3,
+    "topInfillPercentage": 20,
+    "bottomInfillPercentage": 20,
+    "infillDensity": 20,
+    "infillPattern": "gyroid",
+    "wallLoops": 3,
+    "topLayerInfillPercentage": 20,
+    "bottomLayerInfillPercentage": 20
+  },
+  "modificationsFromDefault": {
+    "wallLoops": {
+      "from": "2-3",
+      "to": "3",
+      "changeReason": "Paredes de 1.2mm para mejor definición y resistencia"
+    },
+    "infillDensity": {
+      "from": "15",
+      "to": "20",
+      "changeReason": "Mayor densidad interna para mejores superficies superiores"
+    },
+    "printSpeed": {
+      "from": "150-200",
+      "to": "100",
+      "changeReason": "-30% velocidad para mayor precisión y menos ghosting"
+    },
+    "nozzleTemp": {
+      "from": "220",
+      "to": "217",
+      "changeReason": "-3°C reduce strings y oozing, mejora detalle"
+    },
+    "ironing": {
+      "from": "false",
+      "to": "true",
+      "changeReason": "Superficies superiores más suaves sin post-procesado"
+    }
+  },
+  "qualityTargets": {
+    "reduceStrings": true,
+    "improveDetail": true,
+    "smoothSurfaces": true,
+    "maintainSpeed": false,  // Speed reduced for quality
+    "noLayerHeightReduction": true
+  },
+  "parameters": {
+    "temperatureTower": false,
+    "retractionTower": false,
+    "enableChamfer": true,
+    "enableBridging": true,
+    "coastAtEnd": true,
+    "primeTower": true,
+    "purgeTower": true,
+    "purgeTowerExtruders": 3,
+    "filamentChange": {
+      "enabled": true,
+      "minVolume": 500,
+      "maxVolume": 2800
+    }
+  },
+  "notes": [
+    "Configuración optimizada para calidad sin reducir layer height de 0.2mm",
+    "- Wall loops: 3 (1.2mm walls) para mejor definición",
+    "- Infill: 20% gyroid para mejor estructura",
+    "- Print speed: 100mm/s (reducido 30% para precisión)",
+    "- Nozzle temp: 217°C (3°C menos para menos strings)",
+    "- Ironing: enabled para superficies superiores suaves",
+    "- Mantiene layer height 0.2mm según requerimiento del usuario",
+    "Test recomendado: Imprima una torre de calibración con estos valores",
+    "Ajuste fino: Si aún hay strings, reduzca nozzleTemp 2-3°C más",
+    "Para detalles finos: Mantenga fanSpeed 100% y outerWallSpeed 80mm/s"
+  ]
+}

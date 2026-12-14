@@ -50,7 +50,8 @@ const PREPROCESS_SCHEMA = {
         thicknessMm: { type: 'number' },
         loopDiameterMm: { type: 'number' },
         holeDiameterMm: { type: 'number' },
-        baseThicknessMm: { type: 'number' }
+        baseThicknessMm: { type: 'number' },
+        flushVolumeMm3: { type: 'number', description: 'Target flush volume per color transition for multi-color printing' }
       },
       required: ['targetSizeMm', 'thicknessMm', 'loopDiameterMm', 'holeDiameterMm', 'baseThicknessMm']
     }
@@ -159,7 +160,8 @@ const OPTIMIZE_SCHEMA = {
         extruderCount: { type: 'number' },
         colorMap: { type: 'array', items: { type: 'string' } },
         flushVolumes: { type: 'array', items: { type: 'number' } },
-        purgeTowerEnabled: { type: 'boolean' }
+        purgeTowerEnabled: { type: 'boolean' },
+        flushVolumeTarget: { type: 'number', description: 'Target flush volume per color transition in mm³ (default: 280)' }
       },
       required: ['enabled', 'extruderCount', 'colorMap', 'flushVolumes', 'purgeTowerEnabled']
     }
@@ -254,6 +256,7 @@ The user's "Borrador de llavero.3mf" contains:
 - Layer height: 0.2mm, Wall loops: 2, Infill: 15%, No supports
 - Printer: Bambu Lab A1 (0.4mm nozzle), PLA Basic filament
 - Created with BambuStudio "Image to Keychain" MakerLab (Vectorize V0.0.2)
+- Flush volume per color transition: ~280mm³
 
 For P2S 0.4mm nozzle constraints:
 - Max detail ~0.5mm, layer height ≤0.3mm, line width 0.4-0.5mm
@@ -261,7 +264,7 @@ For P2S 0.4mm nozzle constraints:
 - Supports for overhangs >45°
 - Multi-color flush volumes ~280mm³ between colors
 
-Analyze this design and recommend the optimal conversion method (heightmap/voxel/edge-detect/parametric) for future image-to-keychain conversions on P2S.
+Analyze this design and recommend the optimal conversion method (heightmap/voxel/edge-detect/parametric) for future image-to-keychain conversions on P2S. Consider the flush volume requirement for multi-color printing.
 `, { schema: PREPROCESS_SCHEMA, label: 'preprocess' });
 
 phase('Convert');
@@ -286,19 +289,25 @@ Optimize slicer settings for the converted model on P2S 0.4mm nozzle.
 
 Input from Convert: ${JSON.stringify(convert)}
 
-For BambuLab P2S with 0.4mm nozzle, PLA Basic:
-- Layer height: 0.2mm (optimal for detail/speed balance)
+For BambuLab P2S with 0.4mm nozzle, PLA Basic (optimized for quality without reducing layer height below 0.2mm):
+- Layer height: 0.2mm (optimal detail/speed balance - maintained)
 - Line width: 0.45mm (slightly > nozzle for adhesion)
-- Wall loops: 2-3 (0.8-1.2mm walls)
-- Infill: 15% gyroid (good strength/weight)
-- Print speed: 150-200mm/s (P2S capability)
-- Retraction: 5mm at 45mm/s (direct drive)
-- Nozzle: 220°C, Bed: 65°C (PLA Basic)
-- Multi-color: 3 extruders, flush 280mm³, purge tower enabled
-- Ironing on top surfaces for smooth finish
-- Elephant foot compensation: 0.2mm
+- Wall loops: 3 (1.2mm walls for better definition and resistance)
+- Infill: 20% gyroid (increased from 15% for better surface quality)
+- Print speed: 100-120mm/s (reduced from 150-200mm/s for better precision)
+- Outer wall speed: 80mm/s (slower exterior walls for smoother finish)
+- Inner wall speed: 80mm/s (consistent interior walls)
+- Travel speed: 150mm/s (rapid movements between areas)
+- Retraction: 5mm at 45mm/s (direct drive P2S - maintained)
+- Nozzle: 217°C (reduced from 220°C to reduce strings/oozing)
+- Bed: 65°C (PLA Basic - maintained)
+- Fan speed: 100% (maximum cooling for overhangs and details)
+- Multi-color: 3 extruders, flush volume per transition configurable (default 280mm³), purge tower enabled
+  - Flush volume target: configurable per color transition in mm³
+- Ironing: true (activate for smooth top surface finish)
+- Elephant foot compensation: 0.2mm (maintained)
 
-Calculate print time, filament usage, and generate complete slicer profile.
+Calculate print time, filament usage, and generate complete slicer profile with these quality-optimized settings. Consider flush volume per color transition as a configurable parameter for multi-color printing.
 `, { schema: OPTIMIZE_SCHEMA, label: 'optimize' });
 
 phase('Generate');
@@ -310,11 +319,19 @@ Input from Optimize: ${JSON.stringify(optimize)}
 Create:
 1. Watertight STL (validate manifold, no non-manifold edges)
 2. 3MF package with Metadata/project_settings.config and Metadata/model_settings.config
-3. Plate configuration: 256×256mm, height 256mm
+   - Slicer profile optimized for quality (not speed):
+     * Layer height: 0.2mm (maintained)
+     * Wall loops: 3 (1.2mm walls)
+     * Infill: 20% gyroid
+     * Print speed: 100-120mm/s
+     * Nozzle temp: 217°C
+     * Ironing: enabled for smooth top surfaces
+     * Flush volumes per transition configured correctly
+3. Plate configuration: 256mm × 256mm, height 256mm
 4. Filament assignments: 3 colors mapped to extruders 1,2,3
 5. Reproducibility: seed, image hash, params hash, software versions
-
-Ensure BambuStudio can load and slice without errors.
+6. Ensure BambuStudio can load and slice without errors.
+7. Include parameter documentation marking all quality-optimized settings (reduced speed, lower temp, increased walls, ironing enabled)
 `, { schema: GENERATE_SCHEMA, label: 'generate' });
 
 phase('Post-Process');

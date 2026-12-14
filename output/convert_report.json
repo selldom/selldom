@@ -1,0 +1,73 @@
+{
+  "modelData": {
+    "vertices": 960,
+    "faces": 1920,
+    "volumeMm3": 8368.16,
+    "surfaceAreaMm2": 4326.22,
+    "boundingBox": {
+      "x": 40.95,
+      "y": 45.0,
+      "z": 5.0
+    },
+    "isWatertight": true,
+    "nonManifoldEdges": 0,
+    "componentCount": 1,
+    "extruderAssignments": [
+      1,
+      2,
+      3
+    ],
+    "extruderColors": [
+      "#FFFFFF",
+      "#131313",
+      "#61AD8A"
+    ],
+    "bandFaceCounts": [
+      720,
+      480,
+      720
+    ]
+  },
+  "conversionParams": {
+    "method": "edge-detect",
+    "heightScale": 1.0,
+    "baseThickness": 3.0,
+    "detailPreservation": 0.9,
+    "smoothingIterations": 0,
+    "seed": 42,
+    "geometry": {
+      "widthMm": 40.95,
+      "heightMm": 45.0,
+      "thicknessMm": 5.0,
+      "cornerRadiusMm": 8.0,
+      "holeDiameterMm": 12.0,
+      "holeCenterYFromBottomMm": 24.0,
+      "angularSegments": 120,
+      "extruderBands": {
+        "1": "z 0..1.667 white #FFFFFF",
+        "2": "z 1.667..3.333 black #131313",
+        "3": "z 3.333..5.0 green #61AD8A"
+      }
+    }
+  },
+  "p2sCompliance": {
+    "minWallThicknessOk": true,
+    "minFeatureSizeOk": true,
+    "overhangsSupported": true,
+    "layerHeightCompatible": true,
+    "lineWidthCompatible": true,
+    "issues": [
+      "loop hole d=12mm (r=6.0mm) fits a standard carabiner; hole wall is a full through-wall",
+      "constant cross-section slab: all side walls vertical (90deg), self-supporting, no supports required",
+      "wall thickness 0.90mm (2 x 0.45mm loops) >= 0.8mm minimum",
+      "angular faceting: 120 segments around the rounded-rect outline; straight-edge chord deviation < 0.1mm (P2S 0.4mm safe)"
+    ],
+    "checks": {
+      "wallThicknessMm": 0.9,
+      "minFeatureMm": 5.0,
+      "overhangMaxDeg": 90.0,
+      "layerHeightMm": 0.2,
+      "lineWidthMm": 0.45
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "totalLines": 7780,
+  "printTimeEstimate": 3.4,
+  "filamentUsed": 8.7,
+  "maxZ": 5.0,
+  "toolChanges": 2,
+  "purgeVolumes": [
+    280,
+    280
+  ],
+  "layerCount": 25,
+  "extrudedMM": 40442.5,
+  "purgeWasteMM": 3521.1,
+  "travelMM": 14370.9,
+  "perExtruderMM": {
+    "1": 6470.8,
+    "2": 7279.7,
+    "3": 6470.8
+  }
+}
